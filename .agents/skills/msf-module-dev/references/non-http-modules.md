@@ -44,7 +44,7 @@ class MetasploitModule < Msf::Auxiliary
     return unless banner.start_with?('ACME/')
 
     version = banner.split('/', 2).last.to_s.strip
-    print_good("#{Rex::Socket.to_authority(ip, rport)} - Acme Protocol #{version}")
+    print_good("Acme Protocol #{version}")
     report_service(
       host: ip,
       port: rport,
@@ -53,7 +53,7 @@ class MetasploitModule < Msf::Auxiliary
       info: "Acme Protocol #{version}"
     )
   rescue Rex::ConnectionError => e
-    vprint_error("#{Rex::Socket.to_authority(ip, rport)} - Connection failed: #{e.message}")
+    vprint_error("Connection failed: #{e.message}")
   ensure
     disconnect
   end
@@ -63,7 +63,7 @@ end
 - `RHOSTS` and `THREADS` come from Scanner; do not re-register them.
 - Keep per-host state local to `run_host`; scanner instances may be used concurrently.
 - A nil/empty banner is not a product match.
-- Use `Rex::Socket.to_authority` for explicit host/port output.
+- Let the Framework's print prefix identify the current peer. Use `Rex::Socket.to_authority` when an address is genuinely part of the message or a separate data field.
 - Verify whether the protocol mixin already reports host/service before adding a duplicate call.
 
 ## Raw TCP modules

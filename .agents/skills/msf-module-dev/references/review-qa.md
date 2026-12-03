@@ -73,6 +73,8 @@ These are patterns seen repeatedly in recent Rapid7 reviews; verify them against
 
 ## Static review pass
 
+Complete [source-review.md](./source-review.md) for new-module submissions, substantial changes, and readiness assessments. Include architecture/reuse, non-obvious exploit mechanics, and the emitted artifacts alongside the behavioral review below.
+
 Review the whole behavior, not only lines mentioned by a reviewer:
 
 - metadata, affected/fixed versions, references, targets, and exact platform/architecture compatibility tags;
@@ -93,7 +95,7 @@ Use `git diff --check` and inspect the complete diff. A reviewer suggestion can 
 
 ## Manual test matrix
 
-Start the checkout's `./msfconsole` with an isolated `MSF_CFGROOT_CONFIG`. Record the exact revision, target product version, target architecture, selected target, selected payload, and relevant network topology.
+Start the checkout's `./msfconsole` with an existing, isolated `MSF_CFGROOT_CONFIG` directory. Verify the loaded module's file path before relying on console output. Record the exact revision, target product version, target architecture, selected target, selected payload, and relevant network topology.
 
 For every case applicable to the module and changed behavior, either test it or record that it was not run and why:
 
@@ -132,12 +134,13 @@ After a rebase or payload/default change:
 5. Compare packets/logs or bisect the relevant framework change before asserting a transport root cause.
 6. Rerun the complete target/payload and cleanup matrix.
 
-Do not extract solely for line count or superficial similarity. A cohesive, independently testable module-specific library can be justified with one consumer; normally keep module metadata, options, targets, and top-level `check`/`run`/`exploit` orchestration in the module. Mirror library tests under `spec/lib`, preserve include order, visibility, constants, state, and exception contracts, and prove equivalence before deleting prior coverage. Require demonstrated reuse and stable contracts before promoting it to a broadly shared API.
+For responsibility boundaries, extraction contracts, and the required source-review record, follow [source-review.md](./source-review.md).
 
 Bind every test claim to the source state it exercised. For a dirty worktree, a commit identifier alone is insufficient; retain the relevant diff or content hashes with primary evidence, with secrets redacted or access restricted. Distinguish validators and live tests run against the final source state, pre-change live tests, human-provided Scenarios, and historical or summary-only evidence. After later changes, retest affected behavior or qualify the older result. This traceability belongs in working evidence; do not add revision hashes or local diff output to a pull-request description unless they help reviewers.
 
 In the pull-request description or review comment, distinguish:
 
+- source-review findings, dispositions, and remaining material issues;
 - validators run and their results;
 - environments, versions, targets, and payloads manually exercised;
 - retained live evidence and whether it matches the final source state;

@@ -395,3 +395,5 @@ Track whether the account/resource was created by this run before deleting it in
 ## Random identifiers
 
 Randomize attacker-controlled titles, slugs, filenames, branch names, plugin names, and similar metadata when the product permits it. Use `Faker` for fake user/account data. For identifiers embedded in generated code, specify the runtime language, for example `Rex::RandomIdentifier::Generator.new(language: :php)`. If a constant identifier is required by the vulnerability, explain its protocol significance in a nearby comment.
+
+Review the emitted form as described in [source-review.md](./source-review.md). Fixed branding can survive in prefixes, generated documents, compiled symbols, or recovery paths even when another part of the identifier is random.

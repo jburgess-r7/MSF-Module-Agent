@@ -12,9 +12,10 @@ When invoked, the **Metasploit Module Developer** agent or skill:
 2. Classifies the module and checks for existing modules or open pull requests covering the same vulnerability.
 3. Verifies mixin contracts, inherited options, helpers, and reporting APIs against the current checkout.
 4. Traces detection, exploitation or gathering, failure paths, reporting, cleanup, repeatability, and documentation.
-5. Creates the smallest coherent implementation or review fix while preserving unrelated work.
-6. Runs source-checkout validation such as Ruby syntax, RuboCop, `msftidy`, documentation tidy, focused specs, and `git diff --check`.
-7. Builds a manual QA matrix covering targets, payload selection, AutoCheck behavior, partial failure, cleanup, and immediate reruns.
+5. Reviews responsibility boundaries, reuse, explanations for non-obvious exploit mechanics, and the artifacts actually emitted to the target.
+6. Creates the smallest coherent implementation or review fix while preserving unrelated work.
+7. Runs source-checkout validation such as Ruby syntax, RuboCop, `msftidy`, documentation tidy, focused specs, and `git diff --check`.
+8. Builds a manual QA matrix covering targets, payload selection, AutoCheck behavior, partial failure, cleanup, and immediate reruns, and reports source-review findings separately from test results.
 
 It can work from a PoC or vulnerability description, review an existing module, respond to pull-request feedback, and reassess a module after a rebase or framework behavior change.
 
@@ -31,6 +32,7 @@ The agent does not fabricate documentation Scenarios, test output, sessions, or 
 │           ├── agents/
 │           │   └── openai.yaml
 │           └── references/
+│               ├── source-review.md
 │               ├── review-qa.md
 │               ├── module-template.md
 │               ├── metadata.md

@@ -27,6 +27,7 @@ Read every row matching the task; do not preload unrelated references.
 
 | Task or code in scope | Read |
 | --- | --- |
+| New module, substantial change, source review, or PR-readiness assessment | [source-review.md](./references/source-review.md) |
 | PR review, reviewer feedback, rebase, regression investigation, manual testing, or final QA | [review-qa.md](./references/review-qa.md) |
 | New module, substantial restructuring, state-changing flow, or need for annotated patterns | [module-template.md](./references/module-template.md) |
 | `check`, CheckCode, AutoCheck, ForceExploit, or state reuse between check and execution | [module-template.md](./references/module-template.md); use [review-qa.md](./references/review-qa.md) for the test matrix |
@@ -39,11 +40,12 @@ Read every row matching the task; do not preload unrelated references.
 ## Workflow
 
 1. Define the requested outcome and classify the work as remote exploit, local exploit, auxiliary, post, or framework library code. Check for an existing module or open pull request before creating one.
-2. Inspect every included or prepended mixin and the current implementation/specs of each API whose behavior matters. Confirm inherited options, lifecycle hooks, reporting ownership, and return contracts.
+2. Inspect every included or prepended mixin and the current implementation/specs of each API whose behavior matters. Confirm inherited options, lifecycle hooks, reporting ownership, and return contracts. Identify supporting capabilities that belong in an existing or new library rather than the module's orchestration.
 3. Trace the complete lifecycle: identification, `check`, exploitation or gathering, reporting, each mutation and failure boundary, cleanup, immediate rerun, and documentation.
 4. Define the evidence required for every `CheckCode`, successful mutation, reported finding, and claimed exploit result before implementing the path.
 5. Make the smallest coherent change, preserve unrelated work, and keep code, metadata, tests, and documentation synchronized. Do not commit, push, publish, or alter a pull request unless explicitly authorized.
-6. Validate from the source checkout, then report exactly what was and was not tested.
+6. Complete the applicable [source review](./references/source-review.md), including supporting source and generated target-visible artifacts. Resolve findings before treating passing tests as submission readiness.
+7. Validate from the source checkout, then report the source-review disposition and exactly what was and was not tested.
 
 ## Cross-cutting invariants
 
@@ -73,6 +75,8 @@ Test the source checkout rather than a copied or packaged module. Isolate the co
 MSF_CFGROOT_CONFIG="$(mktemp -d /tmp/msf-module-test.XXXXXX)" ./msfconsole -q
 ```
 
+The configuration directory must exist before startup; otherwise the Framework can fall back to the user's normal configuration. Confirm the loaded module's file path matches the intended checkout before recording console or live-test results.
+
 Use the task-appropriate manual matrix in [review-qa.md](./references/review-qa.md). Exercise relevant CheckCode branches, AutoCheck overrides, targets/actions, payload selection, malformed and unavailable responses, partial-failure cleanup, database-disabled behavior, and an immediate rerun. Retest after a rebase or payload/default change.
 
-In the handoff, distinguish static validators, manually tested environments and paths, cleanup/repeatability evidence, and anything not tested or not proven.
+In the handoff, distinguish source-review findings and their disposition, static validators, manually tested environments and paths, cleanup/repeatability evidence, and anything not tested or not proven. A passing linter or successful exploit does not establish maintainability or submission readiness. Do not declare a module or batch ready while an applicable review pass is incomplete or a material finding remains unresolved.
